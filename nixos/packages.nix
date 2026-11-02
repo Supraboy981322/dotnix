@@ -85,6 +85,7 @@ in {
     less
     gtk4
 
+    fasmg
     caddy
     libXi
     delta

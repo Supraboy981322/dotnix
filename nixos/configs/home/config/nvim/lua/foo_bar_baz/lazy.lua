@@ -157,11 +157,43 @@ require("lazy").setup({
       },
     },
 
-    --{
-    --  "folke/todo-comments.nvim",
-    --  dependencies = { "nvim-lua/plenary.nvim" },
-    --  opts = {},
-    --},
+    {
+       "folke/todo-comments.nvim";
+       dependencies = { "nvim-lua/plenary.nvim" };
+       opts = {
+          signs = false;
+          keywords = {
+             NOTE = {
+                color = "#A7F296";
+                alt = { "HACK", "INFO" };
+             };
+             TODO = {
+                color = "#7794FF";
+                alt = { "TBD", "OPTIMIZE", "PERF" };
+             };
+             ERR  = {
+                color = "#FA4D41";
+                alt = { "ERROR", "FIX", "FIXME", "BUG", "ISSUE" };
+             };
+             WARN = {
+                color = "#FFB95E";
+                alt = { "WARNING", "XXX" };
+             };
+          };
+          gui_style = { fg = "BOLD"; bg = "NONE"; };
+          merge_keywords = false;
+          highlight = { keyword = "fg"; };
+          colors = {
+             error = nil;
+             warning = nil;
+             info = nil;
+             hint = nil;
+             default = nil;
+             test = nil;
+          };
+          search = { command = nil; };
+       };
+    },
 
     {
       "nvim-telescope/telescope.nvim", version = "*",

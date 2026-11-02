@@ -31,6 +31,7 @@ require'nvim-treesitter.configs'.setup {
     "vala",
     "ini", --for wireguard configs
     "sql",
+    "comment",
   },
   sync_install = false,
 

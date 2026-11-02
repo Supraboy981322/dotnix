@@ -1,12 +1,6 @@
 let
   pkgs = import <nixpkgs> {};
 
-  # my preference of web browser
-  zen-browser = import (
-    builtins.fetchTarball
-        "https://github.com/youwen5/zen-browser-flake/archive/master.tar.gz"
-  ) { inherit pkgs; };
-
   # fn that returns an attr set for a browser extention
   firefox_extension = shortId: guid: {
     name = guid;
@@ -258,26 +252,6 @@ in (builtins.listToAttrs (map wrap_browser [
         ];
 
       };
-    };
-  }
-
-  {
-    name = "zen";
-    unwrapped = zen-browser.zen-browser-unwrapped;
-    default = zen-browser.default;
-    # Zen Browser specific stuff
-    extra_prefs = {
-      "zen.updates.show-update-notification" = false;
-      "zen.view.compact.enable-at-startup" = true;
-      "zen.view.compact.hide-tabbar" = true;
-      "zen.view.compact.hide-toolbar" = true;
-      "zen.view.compact.toolbar-flash-popup" = true;
-      "zen.view.window.scheme" = 0;
-      "zen.view.use-single-toolbar" = false;
-      "zen.watermark.enabled" = false;
-      "zen.welcome-screen.seen" = true;
-      #"zen.workspaces.continue-where-left-off" = true;
-      "sidebar.verticalTabs" = false; # when set to 'true', it breaks Zen's sidebar
     };
   }
 
