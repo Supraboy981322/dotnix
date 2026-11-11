@@ -1,172 +1,177 @@
 {
-  description = "nix flakes suck";
+   description = "nix flakes suck";
 
-  inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+   inputs = {
+      nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
-    zig_overlay.url = "github:mitchellh/zig-overlay";
+      zig_overlay.url = "github:mitchellh/zig-overlay";
 
-    nixpkgs-unstable = {
-      url = "github:NixOS/nixpkgs/nixos-unstable";
-    };
-
-    vpn-confinement = {
-      url = "github:Maroka-chan/VPN-Confinement";
-    };
-
-    home-manager = {
-      url = "github:nix-community/home-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
-
-    intInfo = {
-      url = "github:Supraboy981322/misc-scripts?dir=intInfo";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    dir_size = {
-      url = "github:Supraboy981322/misc-scripts?dir=dir_size";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    view_prog = {
-      url = "github:Supraboy981322/misc-scripts?dir=view";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    prog_launcher = {
-      url = "git+https://codeberg.org/keeper/prog_launcher";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    random = {
-      url = "github:Supraboy981322/misc-scripts?dir=random";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    raddebugger = {
-      url = "path:./flakes/raddebugger";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-  };
-
-  outputs = {
-    self,
-    nixpkgs,
-    nix-flatpak,
-    zig_overlay,
-    home-manager,
-    vpn-confinement,
-    nixpkgs-unstable,
-    intInfo,
-    dir_size,
-    prog_launcher,
-    random,
-    view_prog,
-    raddebugger,
-    ...
-  } @ inputs:
-    let
-      lib = nixpkgs.lib;
-
-      system = "x86_64-linux";
-
-      #zig = zig.packages.${system}.default;
-
-      pkgs = nixpkgs.legacyPackages.${system};
-
-      pkgsUnstable = import nixpkgs-unstable {
-        inherit system;
-        config.allowUnfree = true;
+      nixpkgs-unstable = {
+         url = "github:NixOS/nixpkgs/nixos-unstable";
       };
 
-      specialArgs = {
-        inherit inputs;
-        inherit zig_overlay;
-        pkgs-unstable = pkgsUnstable;
+      vpn-confinement = {
+         url = "github:Maroka-chan/VPN-Confinement";
       };
 
-      nixosConfig = { configPath, useUnstable ? false }:
-        let
-          nixpkgsSrc = if useUnstable then nixpkgs-unstable else nixpkgs;
-        in
-          nixpkgsSrc.lib.nixosSystem {
-            modules = [ configPath ];
-          };
-
-    in {
-
-      homeConfigurations.myuser = home-manager.lib.homeManagerConfiguration {
-        pkgs = nixpkgs.legacyPackages.x86_64-linux;
-        modules = [
-          ./home.nix
-          ./configs/hyprland.nix
-        ];
+      home-manager = {
+         url = "github:nix-community/home-manager";
+         inputs.nixpkgs.follows = "nixpkgs";
       };
 
-      nixpkgs.overlays = [
-        (final: prev: { zig = zig_overlay.packages.${system}.default; })
-      ];
+      nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
 
-      nixosConfigurations.keepernix = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        modules = [
-          {
-            environment.systemPackages = (with pkgs; [
-              # may put something here at some point
-            ]) ++ (with nixpkgs-unstable; [
-              zig_overlay.packages.${system}.default
-            ]);
-          }
+      intInfo = {
+         url = "github:Supraboy981322/misc-scripts?dir=intInfo";
+         inputs.nixpkgs.follows = "nixpkgs";
+      };
 
-          ./configuration.nix
+      dir_size = {
+         url = "github:Supraboy981322/misc-scripts?dir=dir_size";
+         inputs.nixpkgs.follows = "nixpkgs";
+      };
 
-          nix-flatpak.nixosModules.nix-flatpak
-          vpn-confinement.nixosModules.default
+      view_prog = {
+         url = "github:Supraboy981322/misc-scripts?dir=view";
+         inputs.nixpkgs.follows = "nixpkgs";
+      };
 
-          home-manager.nixosModules.home-manager {
-            home-manager = {
-              useGlobalPkgs = true;
-              useUserPackages = true;
-              users.super = import ./home.nix;
-            };
-          }
+      prog_launcher = {
+         url = "git+https://codeberg.org/keeper/prog_launcher";
+         inputs.nixpkgs.follows = "nixpkgs";
+      };
 
-          ({ pkgs, ... }: {
-            nixpkgs.overlays = [
+      random = {
+         url = "github:Supraboy981322/misc-scripts?dir=random";
+         inputs.nixpkgs.follows = "nixpkgs";
+      };
 
-              (final: prev: {
-                zig = zig_overlay.packages.${system}.default;
-              })
+      raddebugger = {
+         url = "path:./flakes/raddebugger";
+         inputs.nixpkgs.follows = "nixpkgs";
+      };
 
-              #(f: p: {
-              #  libbluray = p.libbluray.override {
-              #    withAACS = true;
-              #    withBDplus = true;
-              #  };
-              #})
+      log = {
+         url= "git+file:///home/super/projects/log";
+         inputs.nixpkgs.follows = "nixpkgs";
+      };
+   };
 
-              (f: p: {
-                pythonPackagesExtensions = p.pythonPackagesExtensions ++ [(p-f: p-p: {
-                  inline-snapshot = p-p.inline-snapshot.overridePythonAttrs (o: {
-                    doCheck = false;
-                  });
-                })];
-              })
+   outputs = {
+      self,
+      nixpkgs,
+      nix-flatpak,
+      zig_overlay,
+      home-manager,
+      vpn-confinement,
+      nixpkgs-unstable,
+      intInfo,
+      dir_size,
+      prog_launcher,
+      random,
+      view_prog,
+      raddebugger,
+      log,
+      ...
+   } @ inputs:
+      let
+         lib = nixpkgs.lib;
 
+         system = "x86_64-linux";
+
+         #zig = zig.packages.${system}.default;
+
+         pkgs = nixpkgs.legacyPackages.${system};
+
+         pkgsUnstable = import nixpkgs-unstable {
+            inherit system;
+            config.allowUnfree = true;
+         };
+
+         specialArgs = {
+            inherit inputs;
+            inherit zig_overlay;
+            pkgs-unstable = pkgsUnstable;
+         };
+
+         nixosConfig = { configPath, useUnstable ? false }:
+            let
+               nixpkgsSrc = if useUnstable then nixpkgs-unstable else nixpkgs;
+            in
+               nixpkgsSrc.lib.nixosSystem {
+                  modules = [ configPath ];
+               };
+
+      in {
+
+         homeConfigurations.myuser = home-manager.lib.homeManagerConfiguration {
+            pkgs = nixpkgs.legacyPackages.x86_64-linux;
+            modules = [
+               ./home.nix
+               ./configs/hyprland.nix
             ];
-          })
-        ];
-        specialArgs = {
-          pkgs-unstable = nixpkgs-unstable.legacyPackages.x86_64-linux;
-          inherit inputs;
-          inherit zig_overlay;
-          inherit nixpkgs-unstable;
-          #          inherit zig_0_15;
-        };
+         };
+
+         nixpkgs.overlays = [
+            (final: prev: { zig = zig_overlay.packages.${system}.default; })
+         ];
+
+         nixosConfigurations.keepernix = nixpkgs.lib.nixosSystem {
+            system = "x86_64-linux";
+            modules = [
+               {
+                  environment.systemPackages = (with pkgs; [
+                     # may put something here at some point
+                  ]) ++ (with nixpkgs-unstable; [
+                     zig_overlay.packages.${system}.default
+                  ]);
+               }
+
+               ./configuration.nix
+
+               nix-flatpak.nixosModules.nix-flatpak
+               vpn-confinement.nixosModules.default
+
+               home-manager.nixosModules.home-manager {
+                  home-manager = {
+                     useGlobalPkgs = true;
+                     useUserPackages = true;
+                     users.super = import ./home.nix;
+                  };
+               }
+
+               ({ pkgs, ... }: {
+                  nixpkgs.overlays = [
+
+                     (final: prev: {
+                        zig = zig_overlay.packages.${system}.default;
+                     })
+
+                     #(f: p: {
+                     #   libbluray = p.libbluray.override {
+                     #      withAACS = true;
+                     #      withBDplus = true;
+                     #   };
+                     #})
+
+                     (f: p: {
+                        pythonPackagesExtensions = p.pythonPackagesExtensions ++ [(p-f: p-p: {
+                           inline-snapshot = p-p.inline-snapshot.overridePythonAttrs (o: {
+                              doCheck = false;
+                           });
+                        })];
+                     })
+
+                  ];
+               })
+            ];
+            specialArgs = {
+               pkgs-unstable = nixpkgs-unstable.legacyPackages.x86_64-linux;
+               inherit inputs;
+               inherit zig_overlay;
+               inherit nixpkgs-unstable;
+               #inherit zig_0_15;
+            };
+         };
       };
-    };
 }

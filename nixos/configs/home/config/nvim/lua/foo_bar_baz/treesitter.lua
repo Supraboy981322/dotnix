@@ -19,7 +19,7 @@ require'nvim-treesitter.configs'.setup {
     "ocaml",
     "bash",
     "jsdoc",
-    "markdown",
+    --"markdown",
     "query",
     "dart",
     "java",
@@ -38,6 +38,7 @@ require'nvim-treesitter.configs'.setup {
   highlight = {
     enable = true,
     additional_vim_regex_highlighting = false,
+    disable = { "markdown", "markdown_inline" },
   },
   indent = {
     enable = true,

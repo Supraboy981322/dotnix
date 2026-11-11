@@ -112,7 +112,7 @@ vim.lsp.config('zls', {
   settings = {
     zls = {
       enable_ast_check_diagnostics = true,
-      warn_style = true,
+      warn_style = false,
       enable_semantic_tokens = true,
       enable_inlay_hints = true,
       inlay_hints_hide_redundant_param_names = true,
