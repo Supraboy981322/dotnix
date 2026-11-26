@@ -1,4 +1,4 @@
-{ pkgs, ... }: 
+{ pkgs, ... }:
 {
   createDirs = /* bash */ ''
     mkdir -p "/home/super/IMG" 1>&2
@@ -20,21 +20,21 @@
   #'';
 
   #can't be bothered to make a flake for these
-  install_unversioned_go_pkgs = /* bash */ ''
-    export HOME="/home/super"
-    export GOPATH="/home/super/go"
-    export PATH=$PATH:${pkgs.gcc}/bin:${pkgs.busybox}/bin:${pkgs.go}/bin
-    go_pkg_urls=(
-      "github.com/Supraboy981322/d/src/d"
-      "github.com/Supraboy981322/misc-scripts/strip_ansi"
-      "github.com/Supraboy981322/misc-scripts/bytes_to_human"
-    )
-    printf "installing go packages...\n" 1>&2
-    for url in "''${go_pkg_urls[@]}"; do
-      printf "\t%s\n" "$url" 1>&2
-      go install $url@latest 2>&1 | sed 's/^/\t\t/g' 1>&2
-    done
-  '';
+    #install_unversioned_go_pkgs = /* bash */ ''
+    #  export HOME="/home/super"
+    #  export GOPATH="/home/super/go"
+    #  export PATH=$PATH:${pkgs.gcc}/bin:${pkgs.busybox}/bin:${pkgs.go}/bin
+    #  go_pkg_urls=(
+    #    "github.com/Supraboy981322/d/src/d"
+    #    "github.com/Supraboy981322/misc-scripts/strip_ansi"
+    #    "github.com/Supraboy981322/misc-scripts/bytes_to_human"
+    #  )
+    #  printf "installing go packages...\n" 1>&2
+    #  for url in "''${go_pkg_urls[@]}"; do
+    #    printf "\t%s\n" "$url" 1>&2
+    #    go install $url@latest 2>&1 | sed 's/^/\t\t/g' 1>&2
+    #  done
+    #'';
 
   install_hyprland_lua_libs = /* bash */ ''
     declare lib_dir="/home/super/.config/hypr/libs"

@@ -20,7 +20,8 @@ vim.lsp.config('clangd', {
   cmd = {
     "/run/current-system/sw/bin/clangd",
     "--background-index", "--clang-tidy",
-    "--log=verbose"
+    "--log=verbose",
+    "--tweaks=-Wno-multichar",
   },
   filetypes = { "c", "cpp", "objc", "objcpp" },
   root_markers = {

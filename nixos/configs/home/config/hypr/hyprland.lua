@@ -1,4 +1,4 @@
-local helpers = require("helpers")
+--local helpers = require("helpers")
 local key_scripts = require("key_scripts")
 
 --local zen_confined = "nixGL firejail --netns=${secrets.vpn.wg.alt.provider} zen --profile";
@@ -14,7 +14,8 @@ local anotherBrowser = "firefox --profile ~/.config/mozilla/firefox/'T1pBkQtt.Pr
 local torBrowser = "tor-browser";
 local people_who_dont_use_signal = "discord";
 local org_mode_is_pretty_good = "emacs";
-local d_client = "alacritty -e sh -c log_tui";
+--local d_client = "alacritty -e sh -c log_tui";
+local log_client = "log_gui";
 local do_not_disturb = "makoctl mode -t dnd";
 
 hl.on("hyprland.start", function()
@@ -185,10 +186,10 @@ hl.bind(
   "SUPER + V",
   hl.dsp.window.float({ action = "toggle" })
 )
-hl.bind(
+--[[ hl.bind(
   "SUPER + SHIFT + R",
   hl.dsp.exec_cmd("~/scripts/re_start-hypr.sh")
-)
+)]]--
 hl.bind(
   "SUPER + Space",
   hl.dsp.exec_cmd(menu)
@@ -203,7 +204,7 @@ hl.bind(
 )
 hl.bind(
   "SUPER + D",
-  hl.dsp.exec_cmd(d_client)
+  hl.dsp.exec_cmd(log_client)
 )
 --hl.bind(
 --  "SUPER + CTRL + SHIFT + F",
@@ -673,3 +674,22 @@ hl.animation({
 -- Move/resize windows with mainMod + LMB/RMB and dragging
 hl.bind("SUPER + mouse:272", hl.dsp.window.drag(),   { mouse = true })
 hl.bind("SUPER + mouse:273", hl.dsp.window.resize(), { mouse = true })
+
+
+hl.window_rule({
+   name = "privacy-browsers-float";
+   match = { class = "^(Tor Browser|Mullvad Browser)$"; };
+   float = true;
+   center = true;
+   fullscreen_state = "0 0";
+   suppress_event = "maximize";
+});
+
+hl.bind("SUPER + RETURN", function()
+   local window = hl.get_active_window();
+   if not window then return end
+   hl.dispatch(hl.dsp.window.cycle_next({
+      floating = not window.floating;
+      tiled = window.floating;
+   }))
+end)

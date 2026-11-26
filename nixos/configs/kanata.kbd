@@ -89,7 +89,7 @@
   ;;use unmodified key signals for anything modified
   (unmod 1) (unmod 2) (unmod 3) (unmod 4) (unmod 5)
   (unmod 6) (unmod 7) (unmod 8) (unmod 9) (unmod 0)
-  (unmod \) (unmod `) (unmod [) (unmod ])
+  XX        XX        (unmod [) (unmod ])
 
   _ _ _ _ _ _ _ _ _ _
    _ _ _ _ _ _ _ _ _ _ _

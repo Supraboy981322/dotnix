@@ -192,6 +192,7 @@ in {
       fastfetch
       distrobox
 
+      streamlink
       galculator
       rpi-imager
       alsa-utils
@@ -302,6 +303,7 @@ in {
       "view_prog"
       "random"
       "raddebugger"
+      "compression-defeater-2000"
    ]);
 
    #services.flatpak = {

@@ -37,12 +37,17 @@
       };
 
       prog_launcher = {
-         url = "git+https://codeberg.org/keeper/prog_launcher";
+         url = "git+https://codeberg.org/keaper/prog_launcher";
          inputs.nixpkgs.follows = "nixpkgs";
       };
 
       random = {
          url = "github:Supraboy981322/misc-scripts?dir=random";
+         inputs.nixpkgs.follows = "nixpkgs";
+      };
+
+      compression-defeater-2000 = {
+         url = "github:Supraboy981322/misc-scripts?dir=compression_defeater_2000";
          inputs.nixpkgs.follows = "nixpkgs";
       };
 
@@ -72,6 +77,7 @@
       view_prog,
       raddebugger,
       log,
+      compression-defeater-2000,
       ...
    } @ inputs:
       let

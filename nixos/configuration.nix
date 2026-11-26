@@ -173,6 +173,7 @@ in {
     firewall = {
       checkReversePath = "loose";
       trustedInterfaces = [ "virbr0" ];
+      allowedUDPPorts = [ 8934 ];
     };
   };
 
@@ -262,6 +263,11 @@ in {
       enable = true;
       keyboards.me_keyboard = {
         config = builtins.readFile ./configs/kanata.kbd;
+        extraDefCfg = ''
+          linux-dev-names-exclude (
+            "AT Translated Set 2 keyboard"
+          )
+        '';
       };
     };
     tailscale = {
@@ -296,6 +302,7 @@ in {
         "uinput"
         "kvm"
         "ydotool"
+        "gpio"
       ];
       subUidRanges = [
         {
@@ -365,6 +372,26 @@ in {
 
     nix-ld = {
       enable = true;
+      libraries = with pkgs; [
+        stdenv.cc.cc
+        zlib
+        libGL
+        vulkan-loader
+        libx11
+        libxcursor
+        libxext
+        libxi
+        libxinerama
+        libxrandr
+        libxrender
+        libxkbcommon
+        wayland
+        alsa-lib
+        libpulseaudio
+        udev
+        fontconfig
+        dbus
+      ];
     };
     appimage = {
       enable = true;
