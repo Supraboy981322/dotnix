@@ -215,6 +215,7 @@ in {
       libglibutil
       libXinerama
 
+      protontricks
       kodi-wayland
       umu-launcher
       virt-manager

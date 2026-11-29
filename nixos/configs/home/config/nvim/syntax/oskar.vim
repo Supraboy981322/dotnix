@@ -5,7 +5,7 @@ if exists("b:current_syntax")
   finish
 endif
 
-syntax keyword oskarKeyword if else return fn jump asm extern export switch when
+syntax keyword oskarKeyword if else return fn jump asm extern export switch when until
 syntax keyword oskarType byte word doub quad none
 
 syntax match oskarNumber "\v<\d+(\.\d+)?>" display

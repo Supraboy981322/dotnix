@@ -107,23 +107,41 @@ vim.lsp.config('lua_ls', {
 --})
 
 
+vim.lsp.handlers["textDocument/hover"] = function() end
+vim.lsp.handlers["textDocument/signatureHelp"] = function() end
+local capabilities = vim.lsp.protocol.make_client_capabilities();
+capabilities.textDocument.hover = {
+   dynamicRegistration = false;
+   contentFormat = { "plaintext" };
+};
+capabilities.textDocument.completion.completionItem.documentationFormat = { "plaintext" };
+capabilities.textDocument.signatureHelp = {
+   dynamicRegistration = false;
+   signatureInformation = {
+      documentationFormat = { "plaintext" };
+   };
+};
+
 vim.lsp.config('zls', {
-  cmd = { "zls" },
-  root_dir = vim.fs.root(0, { "zls.json", "build.zig", ".git" }),
-  settings = {
-    zls = {
-      enable_ast_check_diagnostics = true,
-      warn_style = false,
-      enable_semantic_tokens = true,
-      enable_inlay_hints = true,
-      inlay_hints_hide_redundant_param_names = true,
-      inlay_hints_hide_redundant_param_names_last_token = true,
-      include_at_in_builtins = true,
-      max_detail_length = 1048576,
-    }
-  },
-})
-vim.lsp.enable({ 'zls' })
+   cmd = { "zls" };
+   root_dir = vim.fs.root(0, { "zls.json", "build.zig", ".git" });
+   capabilities = capabilities;
+   settings = {
+      zls = {
+         enable_snippets = false;
+         completion_label_details = false;
+         enable_ast_check_diagnostics = true;
+         warn_style = false;
+         enable_semantic_tokens = true;
+         enable_inlay_hints = true;
+         inlay_hints_hide_redundant_param_names = true;
+         inlay_hints_hide_redundant_param_names_last_token = true;
+         include_at_in_builtins = true;
+         max_detail_length = 1048576;
+      };
+   };
+});
+vim.lsp.enable({ 'zls' });
 
 vim.api.nvim_create_autocmd("VimLeavePre", {
   callback = function()
