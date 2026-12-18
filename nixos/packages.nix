@@ -52,7 +52,6 @@ in {
       bun
       gcc
       vlc
-      mpv
       gmp
       jpm
 
@@ -87,6 +86,7 @@ in {
       less
       gtk4
 
+      wayvr
       fasmg
       caddy
       libXi
@@ -113,6 +113,7 @@ in {
       ocaml
       janet
 
+      yt-dlp
       stella
       wine64
       waybar
@@ -214,6 +215,7 @@ in {
       imagemagick
       libglibutil
       libXinerama
+      qbittorrent
 
       protontricks
       kodi-wayland
@@ -228,6 +230,7 @@ in {
       brightnessctl
       cascadia-code
       prismlauncher
+      android-tools
 
       #libbluray-full
       signal-desktop
@@ -292,6 +295,10 @@ in {
       (pkgs.lutris.override   {
          extraLibraries = pkgs: [ ];
          extraPkgs = pkgs: [ ];
+      })
+
+      (mpv.override {
+         scripts = with pkgs.mpvScripts; [ vr-reversal ];
       })
 
    ]) ++ [

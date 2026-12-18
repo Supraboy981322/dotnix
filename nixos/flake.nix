@@ -60,6 +60,8 @@
          url= "git+file:///home/super/projects/log";
          inputs.nixpkgs.follows = "nixpkgs";
       };
+
+      #nixpkgs-xr.url = "github:nix-community/nixpkgs-xr";
    };
 
    outputs = {
@@ -78,6 +80,7 @@
       raddebugger,
       log,
       compression-defeater-2000,
+      #nixpkgs-xr,
       ...
    } @ inputs:
       let
@@ -135,6 +138,7 @@
 
                ./configuration.nix
 
+               #nixpkgs-xr.nixosModules.nixpkgs-xr
                nix-flatpak.nixosModules.nix-flatpak
                vpn-confinement.nixosModules.default
 

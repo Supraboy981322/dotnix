@@ -24,9 +24,8 @@
 
   rshf-mod (layer-toggle rshf-layer)
 
-  del-layer-on (layer-switch del-layer)
-  del-layer-off (layer-switch default)
   rshf-mod-rctrl  (layer-toggle rshf-ctrl-rctrl)
+  rctrl-mod (layer-toggle rctrl-layer)
 )
 
 ;;default layer
@@ -52,7 +51,7 @@
 (deflayer default
 
   ;;remap caps to esc and set shift and super keys to aliases
-  esc @lshf_num @rshf-mod @sup lalt @del-layer-on
+  esc @lshf_num @rshf-mod @sup lalt XX
 
   ;;swap shift layer of top-row numbers
   S-1 S-2 S-3 S-4 S-5 S-6 S-7 S-8 S-9 S-0
@@ -65,7 +64,7 @@
   XX XX XX XX
   XX XX XX XX
   enter
-  XX
+  @rctrl-mod
 )
 
 ;;super key layer (undoes some of the changes in default layer)
@@ -156,19 +155,19 @@
 
 ;;a layer that replaces symbols with navigation keys
 ;;  (intended for switch not button hold)
-(deflayer del-layer
-  esc lsft rsft lmet lalt @del-layer-off
+(deflayer rctrl-layer
+  XX XX XX XX XX XX
 
-  1 2 3 4 5 6 7 8 9 0
-
-  XX XX XX XX
-
-  q w e r t z u i o p
-  a s d f g h j k l up right
-  y x c v b n m XX left down
+  XX XX XX XX XX XX XX XX XX XX
 
   XX XX XX XX
-  home end pgup pgdn
-  enter
+
+  1 2 3 XX XX XX XX XX XX XX
+  4 5 6 7  XX XX XX XX XX XX XX
+  8 9 0 XX XX XX XX XX XX XX
+
+  XX XX XX XX
+  XX XX XX XX
+  XX
   XX
 )
