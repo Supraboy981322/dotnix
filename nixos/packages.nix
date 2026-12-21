@@ -294,7 +294,10 @@ in {
 
       (pkgs.lutris.override   {
          extraLibraries = pkgs: [ ];
-         extraPkgs = pkgs: [ ];
+         extraPkgs = pkgs: [
+            winetricks
+            wineWow64Packages.stagingFull
+         ];
       })
 
       (mpv.override {

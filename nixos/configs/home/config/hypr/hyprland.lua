@@ -402,8 +402,8 @@ hl.window_rule({
 
 hl.config({
   general = {
-    gaps_in = 5,
-    gaps_out = { top = 5, left = 20, right = 20, bottom = 10 },
+    gaps_in = 0,
+    gaps_out = { top = 5, left = 5, right = 5, bottom = 0 },
 
     border_size = 2,
 
@@ -428,7 +428,7 @@ hl.config({
     layout = "scrolling",
   },
   decoration = {
-    rounding = 10,
+    rounding = 0,
     rounding_power = 2,
 
     -- Change transparency of focused and unfocused windows
