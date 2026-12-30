@@ -15,7 +15,7 @@ local torBrowser = "tor-browser";
 local people_who_dont_use_signal = "discord";
 local org_mode_is_pretty_good = "emacs";
 --local d_client = "alacritty -e sh -c log_tui";
-local log_client = "log_gui";
+local log_client = "alacritty -e rlwrap log_tui";
 local do_not_disturb = "makoctl mode -t dnd";
 
 hl.on("hyprland.start", function()
@@ -403,7 +403,7 @@ hl.window_rule({
 hl.config({
   general = {
     gaps_in = 0,
-    gaps_out = { top = 5, left = 5, right = 5, bottom = 0 },
+    gaps_out = { top = 2, left = 5, right = 5, bottom = 0 },
 
     border_size = 2,
 

@@ -1,4 +1,3 @@
-# ~/.bashrc: executed by bash(1) for non-login shells.
 # see /usr/share/doc/bash/examples/startup-files (in the package bash-doc)
 # for examples
 
@@ -70,7 +69,10 @@ PROMPT_COMMAND=__mkps1
 __mkps1() {
    #get return status of previous cmd
    local EXIT_CODE="$?"
-   if [ "$TERM" == "vt100" ]; then
+   if [ "$TERM" == "vt100" ] ||
+      [ "$TERM" == "ibm3151" ] ||
+      [ "$TERM" == "screen" ];
+   then
       local p="?"
       if [ $EXIT_CODE != 0 ]; then p="!"; fi
       PS1="\n($p): "
@@ -150,21 +152,34 @@ __mkps1() {
 #          aliases          #
 #############################
 
+alias ls="eza"
 alias vi="vim -C --noplugin -u NONE"
-if [ "$TERM" != "vt100" ]; then
+
+if [ "$TERM" == "vt100" ] ||
+   [ "$TERM" == "ibm3151" ] ||
+   [ "$TERM" == "screen" ];
+then
+   alias clear &>/dev/null && unalias clear
+   alias ssh &>/dev/null && unalias ssh
+   alias vim='vim -C --noplugin -u "$HOME/.config/hw-term-setup/vimrc"'
+   export NOCOLOR=1
+   export NO_COLOR=1
+   export ZIG_BUILD_ERROR_STYLE=minimal_clear
+   alias ls="ls --color=never"
+   [ "$DISPLAY" ] || export DISPLAY=:1
+   alias git="rlwrap git"
+   alias ddgr="ddgr -n 3"
+else
    alias clear='printf "\033c"'
    alias ssh="TERM=xterm-256color ssh"
    alias vim &>/dev/null && unalias vim
-else
-   alias clear &>/dev/null && unalias clear
-   alias ssh &>/dev/null && unalias ssh
-   alias vim='vim -C --noplugin -u "$HOME/.config/vt100-setup/vimrc"'
 fi
+alias log_tui="rlwrap log_tui"
+alias log-tui="log_tui"
 alias cls="clear"
 alias clsls="clear;ls"
 alias gettail="getTail"
 alias :q="exit"
-alias ls="eza"
 alias :Q="exit"
 alias :e="nvim"
 alias error="(exit 1)"
@@ -305,3 +320,7 @@ export PKG_CONFIG_PATH="$PKG_CONFIG_PATH:/usr/lib/x86_64-linux-gnu/pkgconfig/";
 export NIX_LDFLAGS="-L$(dirname $(g++ -print-file-name=libgcc_s.so)) $NIX_LDFLAGS"
 
 true
+
+if [ "$TERM" == "ibm3151" ] && [[ -z "$STY" ]]; then
+   screen -DRS ibm
+fi

@@ -55,6 +55,7 @@ in {
       gmp
       jpm
 
+      ddgr
       perf
       cmus
       mame
@@ -113,6 +114,7 @@ in {
       ocaml
       janet
 
+      rlwrap
       yt-dlp
       stella
       wine64
@@ -152,6 +154,7 @@ in {
       ryubing
       discord
 
+      aseprite
       keystone
       zig_0_16
       zls_0_16

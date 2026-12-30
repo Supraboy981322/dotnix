@@ -327,12 +327,36 @@ in {
          };
       };
       tailscaled.serviceConfig.TimeoutStopSec = "1s";
+      "serial-getty@ttyUSB0" = {
+         enable = true;
+         wantedBy = [ "getty.target" ];
+         after = [ "systemd-user-sessions.service" ];
+         wants = [ "systemd-user-sessions.service" ];
+         serviceConfig = {
+           Type = "idle";
+           Restart = "always";
+           Environment = "TERM=ibm3151";
+           ExecStart = "${pkgs.util-linux}/bin/agetty --login-program ${pkgs.shadow}/bin/login --noclear --keep-baud ttyS0 19200 ibm3151";
+           UtmpIdentifier = "ttyUSB0";
+           StandardInput = "tty";
+           StandardOutput = "tty";
+           TTYPath = "/dev/ttyUSB0";
+           TTYReset = "yes";
+           TTYVHangup = "yes";
+           IgnoreSIGPIPE = "no";
+           SendSIGHUP = "yes";
+         };
+      };
    };
 
    programs = {
       ydotool.enable = true;
       hyprlock.enable = true;
       virt-manager.enable = true;
+
+      screen = {
+         enable = true;
+      };
 
       hyprland = {
          enable = true;
@@ -481,6 +505,7 @@ in {
             "${pkgs.gtk4.out}/lib"
             "${pkgs.glibc.out}/lib"
             "${pkgs.curl.out}/lib"
+            "${cc.cc}/lib"
          ];
          CPATH = let
             glibc = pkgs.glibc.dev;

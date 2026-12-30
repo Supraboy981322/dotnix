@@ -46,3 +46,7 @@ vim.api.nvim_create_autocmd("FileType", {
     vim.opt_local.shiftwidth = 8
   end,
 })
+
+vim.g.zig_recommended_style = 0
+vim.g.zig_fmt_autosave = 0
+vim.g.zig_fmt_parse_errors = 0

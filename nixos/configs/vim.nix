@@ -49,6 +49,14 @@
           set statusline=%f%m%=%y\ %l/%L
           set list
           set listchars=tab:>-,eol:$,trail:~
+
+          "who are you to force style opinions on me?
+          let g:zig_recommended_style = 0
+          let g:zig_fmt_autosave = 0
+
+          set directory=~/.cache/vim/swap//
+          set backupdir=~/.cache/vim/backup//
+          set undodir=~/.cache/vim/undo//
         '';
       };
     })

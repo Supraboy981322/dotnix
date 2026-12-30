@@ -4,11 +4,20 @@
     mkdir -p "/home/super/IMG" 1>&2
     #ln -sfn "/home/super/Pictures/Screenshots" "/home/super/IMG/Screens" 1>&2
 
-    mkdir -p \
-        "/home/super/machines" \
-        "/home/super/tmp/moreTmp" \
-        "/home/super/projects" \
-        "/home/super/assignments" 1>&2
+    for d in \
+      "/home/super/"{machines,projects,assignments} \
+      "/home/super/tmp/moreTmp" \
+      "/home/super/.cache/vim/"{swap,backup,undo}
+    do
+      mkdir -p "$d" 1>&2
+      chown super:users -R "$d" 1>&2
+    done
+    #mkdir -p \
+    #    "/home/super/machines" \
+    #    "/home/super/tmp/moreTmp" \
+    #    "/home/super/projects" \
+    #    "/home/super/assignments" \
+    #    "/home/super/.cache/vim/"{swap,backup,undo} \
   '';
 
   #fetches latest version of yt-dlp from GitHub (newer than nixpkgs unstable)
